@@ -3,131 +3,359 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boston Trash Storage Violations 2026</title>
-<meta name="description" content="Nine in ten of Boston's 33,225 improper trash storage citations in 2026 were at homes, and Dorchester's residential total is more than double the average of six comparison neighborhoods.">
+<title>Boston Trash Citations 2026</title>
+<meta name="description" content="Boston's 2026 code enforcement data shows trash-storage citations are overwhelmingly residential, and Dorchester's total is more than double the average of six comparison neighborhoods.">
 <style>
   :root{
-    --bg:#faf8f5; --fg:#1d1d1f; --muted:#5f6368; --rule:#ddd6cb; --card:#fff;
-    --accent:#b3261e; --blue:#2f5d8a; --pos:#b3261e; --neg:#2f5d8a;
+    --bg:#fff; --fg:#121212; --body:#2b2b2b; --muted:#5a5a5a; --rule:#dfdfdf; --soft:#f6f6f4;
+    --accent:#b3261e; --blue:#2f5d8a; --pos:#b3261e; --neg:#2f5d8a; --link:#1a4f8b;
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
   }
   @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){--bg:#16171a;--fg:#ececec;--muted:#a0a4aa;--rule:#33353a;--card:#1f2024;--accent:#ff8a80;--blue:#8fb8e8;--pos:#ff8a80;--neg:#8fb8e8}
+    :root:not([data-theme="light"]){--bg:#121212;--fg:#f2f2f2;--body:#dcdcdc;--muted:#a3a3a3;--rule:#363636;--soft:#1c1c1c;--accent:#ff8a80;--blue:#8fb8e8;--pos:#ff8a80;--neg:#8fb8e8;--link:#8fb8e8}
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.65 Georgia,"Times New Roman",serif}
-  .wrap{max-width:760px;margin:0 auto;padding:40px 16px 64px}
-  .kicker{font:600 13px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
-  h1{font-size:clamp(28px,5.5vw,42px);line-height:1.15;margin:0 0 14px}
-  .byline{font:14px system-ui,sans-serif;color:var(--muted);margin:0 0 28px}
-  .lede{font-size:21px;line-height:1.55}
-  h2{font:700 22px/1.3 system-ui,sans-serif;margin:44px 0 10px}
-  p{margin:0 0 18px}
-  a{color:var(--blue)}
-  blockquote{margin:22px 0;padding:2px 0 2px 18px;border-left:3px solid var(--accent);font-style:italic}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0}
-  .stat{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:14px;font-family:system-ui,sans-serif}
-  .stat b{display:block;font-size:28px;line-height:1.1}
-  .stat span{font-size:13px;color:var(--muted)}
-  figure{margin:20px 0 8px;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px}
-  figcaption{font:13px/1.5 system-ui,sans-serif;color:var(--muted);margin-top:10px}
-  .chartbox{position:relative;height:340px}
-  .mapbox{position:relative;width:100%;height:760px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--card)}
-  .mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  table{width:100%;border-collapse:collapse;font:14px system-ui,sans-serif;margin-top:14px}
-  th,td{padding:6px 8px;border-bottom:1px solid var(--rule);text-align:right}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--body);font:20px/1.55 var(--serif)}
+  a{color:var(--link)}
+
+  /* NYT-style structure: narrow text column, slightly wider figures */
+  .col{max-width:640px;margin:0 auto;padding:0 20px}
+  .wide{max-width:820px;margin:0 auto;padding:0 20px}
+  .masthead{border-bottom:1px solid var(--fg);padding:14px 20px 12px;text-align:center;font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--fg)}
+  header{max-width:780px;margin:0 auto;padding:44px 20px 0;text-align:center}
+  .kicker{font:700 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+  h1{font:700 clamp(30px,6vw,46px)/1.12 var(--serif);letter-spacing:-.01em;color:var(--fg);margin:0 0 16px}
+  .deck{font:400 clamp(19px,3vw,23px)/1.4 var(--serif);color:var(--muted);margin:0 auto 24px;max-width:640px}
+  .byline{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0;margin:0 auto 34px;max-width:640px;font:13px/1.4 var(--sans);color:var(--muted)}
+  .byline b{color:var(--fg);letter-spacing:.04em;text-transform:uppercase}
+
+  p{margin:0 0 1.05em}
+  .lede{font-size:22px;line-height:1.5;color:var(--fg)}
+  h2{font:700 13px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--fg);margin:2.2em 0 .8em;padding-top:1em;border-top:1px solid var(--rule)}
+  .quote{margin:1.5em 0;padding:0 0 0 20px;border-left:3px solid var(--accent);font-size:22px;line-height:1.45;font-style:italic;color:var(--fg)}
+  .quote cite{display:block;margin-top:.5em;font:normal 13px/1.4 var(--sans);color:var(--muted);letter-spacing:.02em}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:1.6em 0;border-top:1px solid var(--fg);border-bottom:1px solid var(--rule);font-family:var(--sans)}
+  .stat{padding:14px 14px 14px 0}
+  .stat + .stat{padding-left:14px;border-left:1px solid var(--rule)}
+  .stat b{display:block;font:700 30px/1.1 var(--serif);color:var(--fg)}
+  .stat span{font-size:13px;line-height:1.4;color:var(--muted)}
+
+  figure{margin:2.2em 0 2.2em;padding:0}
+  .fig-head{font:700 13px/1.3 var(--sans);letter-spacing:.04em;color:var(--fg);margin:0 0 4px}
+  .fig-title{font:700 22px/1.25 var(--serif);color:var(--fg);margin:0 0 4px}
+  .fig-sub{font:15px/1.45 var(--sans);color:var(--muted);margin:0 0 12px}
+  figcaption{font:13px/1.55 var(--sans);color:var(--muted);margin-top:10px;border-top:1px solid var(--rule);padding-top:8px}
+  figcaption b{color:var(--fg)}
+  .dw{width:100%;border:0;display:block;min-height:760px}
+  .use{display:block;margin-top:6px}
+
+  .readout{min-height:48px;margin:0 0 6px;padding:10px 12px;background:var(--soft);border-left:3px solid var(--accent);font:14px/1.45 var(--sans);color:var(--fg)}
+  svg.chart{display:block;width:100%;height:auto;font-family:var(--sans)}
+  svg.chart .bar{cursor:pointer;outline:none}
+  svg.chart .bar .v{transition:opacity .12s}
+  svg.chart.has-active .bar:not(.on){opacity:.4}
+  svg.chart .bar.on .v,svg.chart .bar:focus .v{stroke:var(--fg);stroke-width:1.5}
+  svg.chart .bar:hover .v{stroke:var(--fg);stroke-width:1.5}
+
+  table{width:100%;border-collapse:collapse;font:14px/1.4 var(--sans);margin-top:14px}
+  th,td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:right}
   th:first-child,td:first-child{text-align:left}
+  th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
   tr.hl td{font-weight:700}
-  .how,.limit{font-family:system-ui,sans-serif;font-size:16px;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px 18px}
-  .how ol,.how ul{margin:6px 0 0;padding-left:20px}
-  .small{font:15px/1.6 system-ui,sans-serif}
-  .small li{margin-bottom:6px}
-  footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--rule)}
-  @media (max-width:560px){.stats{grid-template-columns:1fr}.mapbox{height:620px}body{font-size:17px}}
+  tr.on td{background:var(--soft)}
+  tbody tr{cursor:pointer}
+
+  .box{font:15px/1.6 var(--sans);background:var(--soft);border-top:3px solid var(--fg);padding:14px 18px;margin:2em 0}
+  .box p{margin:.5em 0 0}
+  footer{margin:56px 0 0;padding:8px 0 70px;border-top:1px solid var(--fg);font:15px/1.6 var(--sans);color:var(--body)}
+  footer h2{border-top:0;padding-top:0;margin-top:1.6em}
+  footer h2:first-child{margin-top:1.2em}
+  footer ul{padding-left:20px}
+  footer li{margin-bottom:6px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .chips button{font:600 13px/1 var(--sans);padding:9px 13px;border:1px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--fg);cursor:pointer}
+  .chips button:hover{border-color:var(--fg)}
+  .chips button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .qtext{font:15px/1.45 var(--sans);color:var(--fg);margin:0 0 10px}
+  svg.s3 .bar3{cursor:pointer;outline:none}
+  svg.s3.has-active .bar3:not(.on){opacity:.4}
+  svg.s3 .bar3:hover .v,svg.s3 .bar3:focus .v,svg.s3 .bar3.on .v{stroke:var(--fg);stroke-width:1.5}
+  @media (max-width:560px){
+    body{font-size:18px}
+    .lede{font-size:20px}
+    .quote{font-size:19px}
+    .stats{grid-template-columns:1fr}
+    .stat + .stat{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
+    .dw{min-height:820px}
+  }
 </style>
 </head>
 <body>
-<main class="wrap">
 
-  <p class="kicker">Boston · Code enforcement · 2026</p>
+<div class="masthead">Boston · Code Enforcement</div>
+
+<header>
+  <p class="kicker">Data analysis</p>
   <h1>Nine in 10 of Boston’s trash-storage citations are at homes, and Dorchester’s total is more than double the neighborhood average</h1>
-  <p class="byline">By Laila Griffin · Northeastern University, JRNL 3700</p>
+  <p class="deck">City enforcement data from January to September 2026 shows the problem is overwhelmingly residential, and that it is not spread evenly across the city.</p>
+  <div class="byline"><span>By <b>Laila Griffin</b></span><span>Northeastern University · JRNL 3700</span><span>Data through September 2026</span></div>
+</header>
 
-  <p class="lede">Boston has issued 33,225 citations for improper trash storage in 2026. Of those, 30,093 were at residential properties. Dorchester alone accounts for 6,494, about one of every five.</p>
+<div class="col">
 
-  <p>Those figures come from <a href="https://data.boston.gov/dataset/public-works-violations">public data</a> released by the City of Boston, where each row is a citation from the Public Works Department’s Code Enforcement Division. Dorchester, the city’s largest neighborhood, recorded 13,054 citations of all types this year. The 6,494 for improper residential trash storage make up the largest single category.</p>
+  <p class="lede">It’s not difficult to find evidence of Boston’s trash and sanitation problems.</p>
 
-  <p>The numbers come as city officials continue to emphasize proper waste disposal as a key part of keeping Boston’s neighborhoods clean and limiting rodent activity. In a late August announcement outlining the City’s preparations for September’s busy student move-in period, Mayor Michelle Wu and her administration urged residents to follow trash collection rules and dispose of household waste properly. In the <a href="https://www.boston.gov/news/mayor-michelle-wu-announces-citys-preparations-move-period-welcomes-college-and-university">press release</a>, the administration described proper storage and disposal as the “most impactful way to deter rodents.”</p>
+  <p>A stroll around Dorchester can reveal overflowing dumpsters, bags of garbage piled beside trash containers and tomato-red violation notices hastily pasted to the doors of apartment buildings.</p>
 
-  <blockquote>“Our crews are prepared for the increased volume of trash, but we need everyone’s help to keep Boston clean,” said Dennis Roache, superintendent of the Waste Reduction Division. He encouraged residents to follow collection schedules and place trash and recycling at the curb.</blockquote>
+  <p>A short distance away, on Park Drive, a historic two-lane parkway in Fenway, a similar scene can be found. In the alleyways between brick residential buildings, waste accumulates. For some residents, particularly those living in the neighborhood’s many student apartments, trash-related code violations have become a familiar sight.</p>
 
-  <p>But the city’s enforcement data suggests the problem extends well beyond seasonal increases in household waste.</p>
+  <blockquote class="quote">“Just generally, there was always a little bit of trash around. I think the building I was in was mostly trash code violations. I wouldn’t really see anything else.”<cite>Anne McKenzie, master’s student who lived in Fenway last year</cite></blockquote>
+
+  <p>But while the scenes can look similar from one neighborhood to the next, the city’s code-enforcement data shows a striking difference in where citations are recorded.</p>
+
+  <p>Of Boston’s 23 official neighborhoods, Dorchester, the city’s largest, recorded 13,054 citations issued by the Public Works Department’s Code Enforcement Division, according to <a href="https://data.boston.gov/dataset/public-works-violations">public data</a> released by the City. That is far more than any other neighborhood. Roxbury followed with 5,190, less than half of Dorchester’s total. Chestnut Hill recorded two.</p>
+
+</div>
+
+<section class="wide">
+  <figure>
+    <p class="fig-head">Figure 1 · Interactive</p>
+    <h3 class="fig-title">Code enforcement citations by neighborhood</h3>
+    <p class="fig-sub">Number of citations, all violation types, January–September 2026</p>
+    <iframe class="dw" id="datawrapper-chart-2kFLw" title="Dorchester had the most code enforcement violations in Boston in 2026" aria-label="Bar chart of code enforcement citations by Boston neighborhood, January to September 2026" src="https://datawrapper.dwcdn.net/2kFLw/3/" scrolling="no" frameborder="0" height="780" data-external="1"></iframe>
+    <figcaption><b>Dorchester recorded 13,054 citations, the most of any neighborhood; Chestnut Hill recorded two.</b> Units: citations (count). Period: January–September 2026. Source: Analyze Boston, Public Works Violations; neighborhoods assigned by the author from ZIP codes; chart made with Datawrapper. <span class="use"><b>How to use:</b> hover over or tap a bar to see the neighborhood’s exact count.</span></figcaption>
+  </figure>
+</section>
+
+<div class="col">
+
+  <p>Across the city, the most common reason for a citation is the same one residents see in their alleyways. Boston recorded 33,225 citations for improper trash storage this year. Of those, 30,093 were at residential properties and 3,132 at commercial ones. Dorchester’s 6,494 residential citations make up about 22% of the residential total.</p>
 
   <div class="stats" role="list">
     <div class="stat" role="listitem"><b>90.6%</b><span>of improper trash storage citations are residential (30,093 of 33,225)</span></div>
     <div class="stat" role="listitem"><b>21.6%</b><span>of those residential citations are in Dorchester (6,494 of 30,093)</span></div>
-    <div class="stat" role="listitem"><b>9.6×</b><span>residential citations per commercial one (30,093 vs. 3,132)</span></div>
+    <div class="stat" role="listitem"><b>9.6×</b><span>residential citations for every commercial one (30,093 vs. 3,132)</span></div>
   </div>
 
-  <h2>Explore the map</h2>
-  <p>Every dot is one citation. The map below separates residential and commercial improper trash storage across the city, over a 2018 household income layer.</p>
+  <p>The pattern holds in the neighborhoods with the most citations. In each of the six highest-volume neighborhoods, improper trash storage accounted for between 48% and 64% of citations among the four most common violation types, ahead of overfilled barrels and dumpsters, uncleared sidewalk snow and overgrown weeds.</p>
 
-  <div class="how">
-    <strong>How to use the map</strong>
-    <ul>
-      <li><b>Hover</b> over a dot to see the neighborhood, violation type and citation count.</li>
-      <li><b>Click</b> a dot to pin its tooltip; click empty space to clear it.</li>
-      <li><b>Zoom and pan</b> with the scroll wheel, the + / − controls, or by dragging.</li>
-      <li><b>Filter and highlight:</b> click “Commercial” or “Residential” in the legend to highlight one type, and use any filter control shown beside or below the map. Click the same item again to clear it.</li>
-      <li>Use the <b>undo / reset</b> buttons in the toolbar at the bottom of the map to return to the starting view.</li>
-    </ul>
-  </div>
+  <p>For McKenzie, trash-related violations were a recurring part of life in the neighborhood.</p>
 
-  <figure style="padding:0;border:0;background:none;margin-top:16px">
-    <div class="mapbox">
-      <iframe
-        title="Interactive Tableau map: commercial versus residential improper trash storage violations across Boston, 2026"
-        src="https://public.tableau.com/views/ImproperTrashStorageViolationsMap2/trashstorage?:embed=y&amp;:showVizHome=no&amp;:display_count=n&amp;:showShareOptions=false&amp;:toolbar=yes&amp;:tabs=no"
-        loading="lazy" allowfullscreen></iframe>
-    </div>
-    <figcaption>Interactive map built in Tableau Public. Source: Analyze Boston. Background: 2018 household income by ZIP code. If the map does not load, <a href="https://public.tableau.com/app/profile/laila.griffin/viz/ImproperTrashStorageViolationsMap2/trashstorage">open it on Tableau Public</a>.</figcaption>
-  </figure>
+  <blockquote class="quote">“[The building] sent emails the first couple times. I think it was like the first time that there was one of those violations for mattresses or something of that sort. [The building] sent an email reminding people that you can’t do that. Otherwise all I would see was that the building code violations had been ripped off the door.”<cite>Anne McKenzie</cite></blockquote>
+
+  <h2>What the city says</h2>
+
+  <p>The numbers come as city officials continue to emphasize proper waste disposal as a key part of keeping Boston’s neighborhoods clean and limiting rodent activity. In a late August announcement outlining the City’s preparations for September’s busy student move-in period, Mayor Michelle Wu and her administration urged residents to follow trash collection rules. The administration described proper storage and disposal as the “most impactful way to deter rodents,” according to the <a href="https://www.boston.gov/news/mayor-michelle-wu-announces-citys-preparations-move-period-welcomes-college-and-university">press release</a>.</p>
+
+  <blockquote class="quote">“Our crews are prepared for the increased volume of trash, but we need everyone’s help to keep Boston clean.”<cite>Dennis Roache, superintendent of the Waste Reduction Division</cite></blockquote>
+
+  <p>Roache encouraged residents to follow collection schedules and place trash and recycling at the curb.</p>
+
+  <p>Enforcement operates alongside the companies responsible for collecting Boston’s waste. <a href="https://www.republicservices.com">Republic Services</a>, one of them, provides trash collection, recycling and dumpster services in the Boston area. During a trash collection worker strike in 2025, Wu sent <a href="https://media.wbur.org/wp/2025/07/Republic-Services.pdf">a letter</a> to the company, notifying it that the uncollected garbage piling up as a result of the strike would result in fines.</p>
+
+  <blockquote class="quote">“Private trash collection serves a critical role in maintaining clean streets, public health and a livable City, and we expect Republic to fulfill its obligations to customers immediately.”<cite>Mayor Michelle Wu, in a letter to Republic Services</cite></blockquote>
 
   <h2>How far above average is Dorchester?</h2>
+
   <p>To test whether Dorchester’s count is an outlier, improper residential trash storage citations were compared across the six neighborhoods in the cleaned dataset that had all four of the most common violation types. The average across those six is 2,843. Dorchester’s 6,494 is 3,651 citations above that mean, or <b>128% higher</b>. Compared with the average of the other five alone (2,112), it is 207% higher. Roxbury, at 2,777, is within 3% of the mean, and Mattapan sits 55% below it.</p>
 
+</div>
+
+<section class="wide">
   <figure>
-    <div class="chartbox" style="height:auto"><svg viewBox="0 0 700 345" width="100%" role="img" aria-labelledby="ct cd" style="display:block;font-family:system-ui,sans-serif"><title id="ct">Percent difference from the six-neighborhood mean, improper residential trash storage citations</title><desc id="cd">Dorchester is 128 percent above the mean; Roxbury 2 percent below; Brighton 11 percent below; South Boston 20 percent below; Back Bay/Beacon Hill 41 percent below; Mattapan 55 percent below.</desc><line x1="184" x2="184" y1="10" y2="290" stroke="var(--rule)"/><text x="184" y="308" text-anchor="middle" font-size="12" fill="var(--muted)">-50%</text><line x1="304" x2="304" y1="10" y2="290" stroke="var(--rule)"/><text x="304" y="308" text-anchor="middle" font-size="12" fill="var(--muted)">0%</text><line x1="424" x2="424" y1="10" y2="290" stroke="var(--rule)"/><text x="424" y="308" text-anchor="middle" font-size="12" fill="var(--muted)">+50%</text><line x1="544" x2="544" y1="10" y2="290" stroke="var(--rule)"/><text x="544" y="308" text-anchor="middle" font-size="12" fill="var(--muted)">+100%</text><text x="150" y="40" text-anchor="end" font-size="14" fill="var(--fg)">Dorchester</text><rect x="304" y="20" width="308.3" height="30" rx="3" fill="var(--pos)"/><text x="618.3" y="40" text-anchor="start" font-size="13" font-weight="600" fill="var(--fg)">+128.4%</text><text x="150" y="86" text-anchor="end" font-size="14" fill="var(--fg)">Roxbury</text><rect x="298.5" y="66" width="5.5" height="30" rx="3" fill="var(--neg)"/><text x="312" y="86" text-anchor="start" font-size="13" font-weight="600" fill="var(--fg)">−2.3%</text><text x="150" y="132" text-anchor="end" font-size="14" fill="var(--fg)">Brighton</text><rect x="278" y="112" width="26" height="30" rx="3" fill="var(--neg)"/><text x="312" y="132" text-anchor="start" font-size="13" font-weight="600" fill="var(--fg)">−10.8%</text><text x="150" y="178" text-anchor="end" font-size="14" fill="var(--fg)">South Boston</text><rect x="256.2" y="158" width="47.8" height="30" rx="3" fill="var(--neg)"/><text x="312" y="178" text-anchor="start" font-size="13" font-weight="600" fill="var(--fg)">−19.9%</text><text x="150" y="224" text-anchor="end" font-size="14" fill="var(--fg)">Back Bay/Beacon Hill</text><rect x="206.3" y="204" width="97.7" height="30" rx="3" fill="var(--neg)"/><text x="312" y="224" text-anchor="start" font-size="13" font-weight="600" fill="var(--fg)">−40.7%</text><text x="150" y="270" text-anchor="end" font-size="14" fill="var(--fg)">Mattapan</text><rect x="172.7" y="250" width="131.3" height="30" rx="3" fill="var(--neg)"/><text x="312" y="270" text-anchor="start" font-size="13" font-weight="600" fill="var(--fg)">−54.7%</text><text x="400" y="335" text-anchor="middle" font-size="12" fill="var(--muted)">% difference from six-neighborhood mean (2,843 citations)</text></svg></div>
-    <figcaption><b>Percent difference from the six-neighborhood mean in improper residential trash storage citations, 2026.</b> % difference = (neighborhood − mean) ÷ mean. Source: Analyze Boston, Public Works Violations, cleaned and pivoted by the author.</figcaption>
-    <table aria-label="Calculation table"><thead><tr><th>Neighborhood</th><th>Citations</th><th>Diff. from mean</th><th>% diff.</th></tr></thead><tbody><tr class="hl"><td>Dorchester</td><td>6,494</td><td>+3,651</td><td>+128.4%</td></tr><tr><td>Roxbury</td><td>2,777</td><td>−66</td><td>−2.3%</td></tr><tr><td>Brighton</td><td>2,535</td><td>−308</td><td>−10.8%</td></tr><tr><td>South Boston</td><td>2,276</td><td>−567</td><td>−19.9%</td></tr><tr><td>Back Bay/Beacon Hill</td><td>1,686</td><td>−1,157</td><td>−40.7%</td></tr><tr><td>Mattapan</td><td>1,288</td><td>−1,555</td><td>−54.7%</td></tr><tr><td><i>Mean of six</i></td><td>2,843</td><td>–</td><td>–</td></tr></tbody></table>
+    <p class="fig-head">Figure 2 · Interactive · Analysis</p>
+    <h3 class="fig-title">How far each neighborhood is from the mean</h3>
+    <p class="fig-sub">Percent difference from the six-neighborhood mean in improper residential trash storage citations, January–September 2026</p>
+    <div class="readout" id="readout" aria-live="polite">Hover over, tap or tab to a bar (or a table row) for details.</div>
+    <div id="chart" aria-hidden="false"></div>
+    <figcaption><b>Dorchester sits 128% above the mean of six neighborhoods; every other neighborhood is below it.</b> Calculation: % difference = (neighborhood − mean) ÷ mean, where the mean of the six neighborhoods is 2,843 citations. Units: percent difference; table shows citations (count). Period: January–September 2026. Source: Analyze Boston, Public Works Violations, cleaned and pivoted by the author. <span class="use"><b>How to use:</b> hover over, tap or tab to a bar to see its count and difference; click a table row to highlight its bar.</span></figcaption>
+    <table id="calc" aria-label="Calculation table"><thead><tr><th>Neighborhood</th><th>Citations</th><th>Diff. from mean</th><th>% diff.</th></tr></thead><tbody>
+      <tr class="hl" data-i="0"><td>Dorchester</td><td>6,494</td><td>+3,651</td><td>+128.4%</td></tr>
+      <tr data-i="1"><td>Roxbury</td><td>2,777</td><td>−66</td><td>−2.3%</td></tr>
+      <tr data-i="2"><td>Brighton</td><td>2,535</td><td>−308</td><td>−10.8%</td></tr>
+      <tr data-i="3"><td>South Boston</td><td>2,276</td><td>−567</td><td>−19.9%</td></tr>
+      <tr data-i="4"><td>Back Bay/Beacon Hill</td><td>1,686</td><td>−1,157</td><td>−40.7%</td></tr>
+      <tr data-i="5"><td>Mattapan</td><td>1,288</td><td>−1,555</td><td>−54.7%</td></tr>
+      <tr><td><i>Mean of six</i></td><td>2,843</td><td>–</td><td>–</td></tr>
+    </tbody></table>
   </figure>
+</section>
 
-  <h2>What the data can and can’t say</h2>
-  <p>Dorchester’s 6,494 residential citations represent approximately 22% of Boston’s 30,093. The concentration contrasts with smaller, more affluent neighborhoods like Chestnut Hill, which recorded just 2 citations of any type this year.</p>
-  <p>The numbers at the very least tell us Boston’s trash storage violations are overwhelmingly residential, and Dorchester accounts for a substantial portion of the city’s enforcement activity.</p>
-  <p>“By working together and being good neighbors, we can help keep Boston a safe, healthy, and welcoming city for everyone,” said Tania del Rio, inspectional services commissioner, in the same press release.</p>
+<div class="col">
 
-  <div class="limit">
+  <h2>What renters told us</h2>
+
+  <p>A short survey of 10 renters collected for this story adds a different perspective. Every respondent said they had experienced a maintenance issue in their building in the past year, such as trash or pest problems, heating issues or unsafe conditions. Every one also said they reported it. Yet eight of the 10 did not know that Boston’s Inspectional Services Department tracks and publishes building code violations publicly.</p>
+
+  <p>The respondents were not describing buildings in disrepair. Eight rated their building’s condition “somewhat good” on a 1-to-4 scale, one rated it excellent and one somewhat poor. On how responsive their landlord or building management is to maintenance requests, five answered “very likely” and five “somewhat likely.”</p>
+
+</div>
+
+<section class="wide">
+  <figure>
+    <p class="fig-head">Figure 3 · Interactive · Survey</p>
+    <h3 class="fig-title">What 10 renters said about their buildings</h3>
+    <p class="fig-sub">Number of respondents by answer, 2026 survey. Choose a question below.</p>
+    <div class="chips" id="chips" role="group" aria-label="Choose a survey question"></div>
+    <p class="qtext" id="qtext"></p>
+    <div class="readout" id="readout3" aria-live="polite">Hover over, tap or tab to a bar for details.</div>
+    <div id="chart3"></div>
+    <figcaption><b>All 10 respondents had a maintenance issue and reported it; only 2 knew the city publishes building code violations.</b> Units: number of respondents (percent of those answering in labels). Period: survey responses collected in 2026 (export dated December 2, 2026). Source: author’s survey of 10 renters; percent = respondents choosing the answer ÷ respondents answering the question. Age was answered by 9 of the 10. <span class="use"><b>How to use:</b> click a question button to switch charts; hover over, tap or tab to a bar for its count and percent.</span></figcaption>
+  </figure>
+</section>
+
+<div class="col">
+
+  <p>Asked whether their neighborhood has more, fewer or about the same number of property and maintenance issues as other parts of Boston, five said the same, three said fewer and two said more.</p>
+
+  <p>One respondent, who wrote that they had lived in their Fenway apartment for about three months, listed mice, an elevator out of commission for about two months, a heat supply that turns off at random and a shower that never stops leaking. They also noted that the building had responded.</p>
+
+  <blockquote class="quote">“My building has been pretty good about responding but it’s just such an old building that it’s hard to fix everything.”<cite>Survey respondent, Fenway</cite></blockquote>
+
+  <p>The survey does not test whether Dorchester’s citation count reflects worse conditions. What it adds is context: in this small group, maintenance problems were universal and were reported, but the city’s public violation records were unfamiliar to most.</p>
+
+  <p>For residents, trash collection can become a hindrance, and the data suggests the issue is not evenly distributed across Boston. McKenzie, who lived in Fenway, offered her own explanation for why it persists.</p>
+
+  <blockquote class="quote">“It doesn’t surprise me that there are quite a bit of trash code violations because people sometimes have no decency or respect for where they live, I guess. And since it’s usually parents paying for the rent, then they don’t treat it as well.”<cite>Anne McKenzie</cite></blockquote>
+
+  <p>That is one resident’s view, and the citation data cannot test it. What the numbers can say is narrower: Boston’s trash storage violations are overwhelmingly residential, and Dorchester accounts for a substantial portion of the city’s enforcement activity.</p>
+
+  <blockquote class="quote">“By working together and being good neighbors, we can help keep Boston a safe, healthy, and welcoming city for everyone.”<cite>Tania del Rio, inspectional services commissioner</cite></blockquote>
+
+  <div class="box">
     <strong>Limitations</strong>
-    <p style="margin:8px 0 0">The data doesn’t convey the extremity of each violation, so citations may not be truly comparable. Counts are not adjusted for population or housing units; Dorchester is the city’s largest neighborhood, so a higher total is partly expected. Citations also reflect where inspectors look and respond to complaints, not necessarily where trash problems are worst. The income layer is from 2018 while the citations are from 2026. Finally, thousands of points on one map make dense areas hard to read, and the six-neighborhood comparison omits other neighborhoods.</p>
+    <p>The data doesn’t convey how severe each violation was, so citations may not be truly comparable. Counts are not adjusted for population or housing units; Dorchester is the city’s largest neighborhood, so a higher total is partly expected. Citations also reflect where inspectors look and respond to complaints, not necessarily where trash problems are worst. The data covers January through September 2026, not a full year. Neighborhoods are based on a ZIP-code crosswalk that groups some adjacent neighborhoods (for example, Bay Village with Back Bay), so the analysis uses roughly 20 groupings rather than Boston’s 23 official neighborhoods. The six-neighborhood comparison omits the rest. The accompanying survey has only 10 respondents, for the most part clustered around similar neighborhoods, so its results cannot represent Boston renters or be compared neighborhood by neighborhood. It is also not a random sample, answers are self-reported, and the open-ended response quoted here reflects one renter’s experience. Interview quotes likewise reflect one resident’s experience.</p>
   </div>
 
   <footer>
-    <h2 style="margin-top:0">About this page</h2>
-    <p class="small"><b>Author:</b> Laila Griffin</p>
+    <h2>Methods</h2>
+    <p>The City of Boston’s violations data was downloaded from Analyze Boston and imported into Excel using Power Query. The raw file held 24 columns and 923,521 rows spanning 2008 to 2026. Columns not relevant to the analysis, such as the responsible party’s mailing address and redundant latitude and longitude fields, were removed in a working tab.</p>
+    <p>The <code>status_dttm</code> field was confirmed to be a true date value and filtered to January 1 through December 31, 2026. Because the records run through September, the final months of the year are not included.</p>
+    <p>The dataset’s <code>violation_city</code> field reflects each address’s U.S. Postal Service mailing city, not Boston’s official neighborhood boundaries, so many downtown properties were recorded simply as “Boston.” To correct this, a ZIP-code-to-neighborhood crosswalk was built and merged in. Any record labeled “Boston” was reassigned by ZIP code; all other records kept their original label. Where ZIP boundaries did not allow a finer split, adjacent neighborhoods were grouped (for example “Back Bay/Beacon Hill” and “Downtown/Financial District/Chinatown”). Bay Village could not be separated from Back Bay because both share ZIP code 02116.</p>
+    <p>Citations were counted by grouping on neighborhood, and on neighborhood and violation description, using Power Query’s Group By on case number. For the violation-type breakdown, results were limited to the six neighborhoods with the most citations (Dorchester, Roxbury, Brighton, South Boston, Back Bay/Beacon Hill and Mattapan) and the four most common violation types citywide. Citywide residential and commercial totals come from a separate count by violation type. The 13,054 figure for Dorchester counts all violation types; the 33,225 figure counts only residential and commercial improper trash storage.</p>
+    <p><b>Calculations.</b> The mean is the average of improper residential trash storage citations across the six neighborhoods (17,056 ÷ 6 = 2,843). Each neighborhood’s percent difference is (citations − mean) ÷ mean. Dorchester’s share of residential citations is 6,494 ÷ 30,093. The residential share of improper trash storage citations is 30,093 ÷ 33,225. No significance testing was done.</p>
+    <p><b>Survey.</b> The survey collected 10 responses to questions on age, ZIP code, time at the current address, whether the respondent had a maintenance issue in the past year and reported it, awareness that the city publishes building code violations, ratings of building condition and landlord responsiveness, how the respondent’s neighborhood compares with the rest of Boston, and one open-ended comment. The sample is not random. ZIP codes were collected but are not charted. Percentages are the number choosing an answer divided by the number answering that question; age was answered by 9 respondents and every other question by 10. Answer labels appear as worded in the survey, including the “likely” labels on the landlord responsiveness question, and options nobody chose are not shown.</p>
+    <p><b>Sources for quotes.</b> Anne McKenzie’s quotes come from the author’s reporting. Quotes from city officials come from the press release and letter linked below.</p>
 
-    <p class="small"><b>Data sources</b></p>
-    <ul class="small">
-      <li><a href="https://data.boston.gov/dataset/public-works-violations">Public Works Violations</a>, Analyze Boston (City of Boston). Citation-level records with latitude and longitude from the Code Enforcement Division, updated routinely.</li>
+    <h2>Data and sources</h2>
+    <ul>
+      <li><a href="https://data.boston.gov/dataset/public-works-violations">Public Works Violations</a>, Analyze Boston (City of Boston).</li>
       <li><a href="https://www.boston.gov/news/mayor-michelle-wu-announces-citys-preparations-move-period-welcomes-college-and-university">Mayor Wu announces the City’s preparations for the student move-in period</a>, City of Boston press release.</li>
-      <li>2018 household income by ZIP code: Tableau Public’s built-in demographic map layer.</li>
-      <li><a href="https://public.tableau.com/app/profile/laila.griffin/viz/ImproperTrashStorageViolationsMap2/trashstorage">Map: commercial vs. residential violations</a> and <a href="https://public.tableau.com/app/profile/laila.griffin/viz/ImproperTrashStorageViolationsMap1/DorchestervsChestnutHill2">companion map: Dorchester vs. Chestnut Hill</a> (Tableau Public).</li>
+      <li><a href="https://media.wbur.org/wp/2025/07/Republic-Services.pdf">Letter from Mayor Wu to Republic Services</a> (July 2025), hosted by WBUR.</li>
+      <li><a href="https://datawrapper.dwcdn.net/2kFLw/3/">Figure 1 on Datawrapper</a>.</li>
+      <li>Survey of 10 renters, conducted by the author (Figure 3).</li>
     </ul>
 
-    <p class="small"><b>Methods.</b> I filtered the Public Works Violations data to 2026 and cleaned it, correcting ZIP codes to assign each citation to a neighborhood (Violation_City). In Tableau, I plotted unaggregated latitude and longitude, colored points by violation description, set citation counts as tooltips, and added a description filter and a household income background layer. For the chart, I pivoted citations by neighborhood and violation type in Excel, took the mean of improper residential trash storage across the six neighborhoods in that pivot (Back Bay/Beacon Hill, Brighton, Dorchester, Mattapan, Roxbury, South Boston), and calculated each neighborhood’s difference from that mean as a percent. Citywide residential and commercial totals come from a separate pivot of violation types. Neighborhood totals of 13,054 and similar figures count all violation types, whereas 33,225 counts only residential and commercial improper trash storage.</p>
+    <h2>AI disclosure</h2>
+    <p>Claude, an AI assistant from Anthropic, was used to guide the step-by-step data cleaning in Power Query (filtering dates, merging the ZIP code data and creating the neighborhood and violation-type query tables). Claude also helped build this web page, wrote the code for Figures 2 and 3, turned the survey export into Figure 3 and recalculated the percent differences from the Excel pivot tables. The story, interview reporting and all figures were reviewed by the author against her spreadsheet.</p>
 
-    <p class="small"><b>AI disclosure.</b> I wrote the story and made the Tableau maps. I used Claude, an AI assistant from Anthropic, to help build this web page: it laid out the HTML and CSS, wrote the chart code, and recalculated the percent differences from my Excel pivot tables. I reviewed the figures against my spreadsheet.</p>
+    <h2>About</h2>
+    <p>By Laila Griffin, JRNL 3700: Data Storytelling, Northeastern University.</p>
   </footer>
-</main>
 
+</div>
+
+<script>
+!function(){"use strict";window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r=0;r<e.length;r++)if(e[r].contentWindow===a.source){e[r].style.height=a.data["datawrapper-height"][t]+"px"}}})}();
+
+(function(){
+  var rows=[["Dorchester",6494],["Roxbury",2777],["Brighton",2535],["South Boston",2276],["Back Bay/Beacon Hill",1686],["Mattapan",1288]];
+  var mean=rows.reduce(function(a,r){return a+r[1]},0)/rows.length;
+  var D=rows.map(function(r){var d=r[1]-mean;return{n:r[0],v:r[1],d:d,p:d/mean*100}});
+  var K=2.4,Z=304;
+  function f(x){return Math.round(x).toLocaleString("en-US")}
+  function sg(x){return x>=0?"+":"−"}
+  var s='<svg class="chart" id="svg" viewBox="0 0 700 345" role="group" aria-label="Bar chart: percent difference from the six-neighborhood mean in improper residential trash storage citations. Dorchester is 128 percent above the mean."><title>Percent difference from the six-neighborhood mean, improper residential trash storage citations, January to September 2026</title>';
+  [-50,0,50,100].forEach(function(t){var x=Z+t*K;s+='<line x1="'+x+'" x2="'+x+'" y1="10" y2="290" stroke="var(--rule)"/><text x="'+x+'" y="308" text-anchor="middle" font-size="12" fill="var(--muted)">'+(t>0?"+":"")+t+'%</text>'});
+  D.forEach(function(r,i){
+    var y=i*46+20,w=Math.abs(r.p)*K,pos=r.p>=0,x=pos?Z:Z-w,lx=pos?Z+w+6:Z+8;
+    var lab=sg(r.p)+Math.abs(r.p).toFixed(1)+"%";
+    s+='<g class="bar" data-i="'+i+'" tabindex="0" role="button" aria-label="'+r.n+': '+f(r.v)+' citations, '+lab+' versus the mean">'+
+       '<rect x="0" y="'+(y-8)+'" width="700" height="46" fill="transparent"/>'+
+       '<text x="150" y="'+(y+20)+'" text-anchor="end" font-size="14" fill="var(--fg)">'+r.n+'</text>'+
+       '<rect class="v" x="'+x.toFixed(1)+'" y="'+y+'" width="'+w.toFixed(1)+'" height="30" rx="3" fill="var('+(pos?"--pos":"--neg")+')"/>'+
+       '<text x="'+lx.toFixed(1)+'" y="'+(y+20)+'" font-size="13" font-weight="600" fill="var(--fg)">'+lab+'</text></g>';
+  });
+  s+='<text x="'+(Z+K*40)+'" y="335" text-anchor="middle" font-size="12" fill="var(--muted)">% difference from six-neighborhood mean ('+f(mean)+' citations)</text></svg>';
+  document.getElementById("chart").innerHTML=s;
+
+  var svg=document.getElementById("svg"),out=document.getElementById("readout"),pinned=-1;
+  var bars=svg.querySelectorAll(".bar"),trs=document.querySelectorAll("#calc tbody tr[data-i]");
+  var idle=out.textContent;
+  function show(i,hold){
+    var r=D[i];
+    out.innerHTML="<b>"+r.n+"</b>: "+f(r.v)+" citations, "+sg(r.d)+f(Math.abs(r.d))+" versus the mean of "+f(mean)+" ("+sg(r.p)+Math.abs(r.p).toFixed(1)+"%).";
+    svg.classList.add("has-active");
+    for(var k=0;k<bars.length;k++){bars[k].classList.toggle("on",k===i);trs[k].classList.toggle("on",k===i)}
+  }
+  function clear(){
+    if(pinned>=0){show(pinned);return}
+    out.textContent=idle;svg.classList.remove("has-active");
+    for(var k=0;k<bars.length;k++){bars[k].classList.remove("on");trs[k].classList.remove("on")}
+  }
+  function toggle(i){pinned=(pinned===i)?-1:i;pinned>=0?show(i):clear()}
+  for(var i=0;i<bars.length;i++){(function(i){
+    var b=bars[i],t=trs[i];
+    b.addEventListener("mouseenter",function(){show(i)});
+    b.addEventListener("mouseleave",clear);
+    b.addEventListener("focus",function(){show(i)});
+    b.addEventListener("blur",clear);
+    b.addEventListener("click",function(){toggle(i)});
+    b.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle(i)}});
+    t.addEventListener("click",function(){toggle(i)});
+    t.addEventListener("mouseenter",function(){show(i)});
+    t.addEventListener("mouseleave",clear);
+  })(i)}
+})();
+
+(function(){
+  var V=[
+    {k:"over",label:"Overview",n:10,q:"Share of respondents answering “Yes” to three questions: Q4 (had a maintenance issue in the past year), Q4.5 (reported it) and Q5 (aware the city publishes building code violations).",rows:[["Had a maintenance issue",10,0],["Reported it to someone",10,0],["Knew city publishes violations",2,1]]},
+    {k:"tenure",label:"Time at address",n:10,q:"Q3: How long have you lived at your current address?",rows:[["Less than 6 months",6,0],["1 year",1,0],["2 years",3,0]]},
+    {k:"age",label:"Age",n:9,q:"Q1: How old are you? (9 of 10 answered.)",rows:[["18–20",6,0],["21–23",2,0],["24–26",1,0]]},
+    {k:"cond",label:"Building condition",n:10,q:"Q6: On a scale of 1–4, how would you rate the overall maintenance/condition of your building? (Options no one chose are not shown.)",rows:[["Somewhat poor",1,0],["Somewhat good",8,0],["Excellent",1,0]]},
+    {k:"resp",label:"Landlord response",n:10,q:"Q7: How would you rate how responsive your landlord or building management is to maintenance requests? (Labels as worded in the survey.)",rows:[["Somewhat likely",5,0],["Very likely",5,0]]},
+    {k:"nbhd",label:"My neighborhood",n:10,q:"Q8: Do you believe your neighborhood has more, fewer, or about the same number of property/maintenance issues compared to other parts of Boston?",rows:[["More",2,0],["Fewer",3,0],["The same",5,0]]}
+  ];
+  var chips=document.getElementById("chips"),qt=document.getElementById("qtext"),out=document.getElementById("readout3"),host=document.getElementById("chart3");
+  var idle=out.textContent,cur=0,pinned=-1;
+  function pct(c,n){return Math.round(c/n*100)}
+  function render(){
+    var v=V[cur],X0=262,X1=650,W=X1-X0,rh=46,H=v.rows.length*rh+54;
+    qt.textContent=v.q; pinned=-1; out.textContent=idle;
+    var s='<svg class="s3" viewBox="0 0 700 '+H+'" width="100%" role="group" aria-label="Bar chart: '+v.q.replace(/"/g,"")+'" style="display:block;font-family:var(--sans)">';
+    var ticks=[0,Math.round(v.n/2),v.n];
+    ticks.forEach(function(t){var x=X0+t/v.n*W;s+='<line x1="'+x+'" x2="'+x+'" y1="6" y2="'+(H-40)+'" stroke="var(--rule)"/><text x="'+x+'" y="'+(H-22)+'" text-anchor="middle" font-size="12" fill="var(--muted)">'+t+'</text>'});
+    s+='<text x="'+(X0+W/2)+'" y="'+(H-4)+'" text-anchor="middle" font-size="12" fill="var(--muted)">Respondents (n = '+v.n+')</text>';
+    v.rows.forEach(function(r,i){
+      var y=i*rh+14,w=Math.max(r[1]/v.n*W,0),lab=r[1]+" of "+v.n+" ("+pct(r[1],v.n)+"%)",inside=w>150;
+      s+='<g class="bar3" data-i="'+i+'" tabindex="0" role="button" aria-label="'+r[0]+': '+lab+'">'+
+         '<rect x="0" y="'+(y-6)+'" width="700" height="'+(rh-2)+'" fill="transparent"/>'+
+         '<text x="252" y="'+(y+21)+'" text-anchor="end" font-size="13.5" fill="var(--fg)">'+r[0]+'</text>'+
+         '<rect class="v" x="'+X0+'" y="'+y+'" width="'+w.toFixed(1)+'" height="30" rx="3" fill="var('+(r[2]?"--pos":"--neg")+')"/>'+
+         '<text x="'+(inside?(X0+w-8):(X0+w+8)).toFixed(1)+'" y="'+(y+20)+'" text-anchor="'+(inside?"end":"start")+'" font-size="13" font-weight="600" fill="'+(inside?"#fff":"var(--fg)")+'">'+lab+'</text></g>';
+    });
+    s+='</svg>';
+    host.innerHTML=s;
+    var svg=host.firstChild,bars=svg.querySelectorAll(".bar3");
+    function show(i){var r=v.rows[i];out.innerHTML="<b>"+r[0]+"</b>: "+r[1]+" of "+v.n+" respondents ("+pct(r[1],v.n)+"%).";svg.classList.add("has-active");for(var k=0;k<bars.length;k++)bars[k].classList.toggle("on",k===i)}
+    function clear(){if(pinned>=0){show(pinned);return}out.textContent=idle;svg.classList.remove("has-active");for(var k=0;k<bars.length;k++)bars[k].classList.remove("on")}
+    function tog(i){pinned=(pinned===i)?-1:i;pinned>=0?show(i):clear()}
+    for(var i=0;i<bars.length;i++)(function(i){var b=bars[i];
+      b.addEventListener("mouseenter",function(){show(i)});b.addEventListener("mouseleave",clear);
+      b.addEventListener("focus",function(){show(i)});b.addEventListener("blur",clear);
+      b.addEventListener("click",function(){tog(i)});
+      b.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tog(i)}});
+    })(i);
+    var bs=chips.querySelectorAll("button");for(var j=0;j<bs.length;j++)bs[j].setAttribute("aria-pressed",j===cur?"true":"false");
+  }
+  V.forEach(function(v,i){var b=document.createElement("button");b.type="button";b.textContent=v.label;b.addEventListener("click",function(){cur=i;render()});chips.appendChild(b)});
+  render();
+})();
+</script>
 </body>
 </html>
