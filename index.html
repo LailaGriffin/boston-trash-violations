@@ -84,7 +84,10 @@
   svg.s3 .bar3{cursor:pointer;outline:none}
   svg.s3.has-active .bar3:not(.on){opacity:.4}
   svg.s3 .bar3:hover .v,svg.s3 .bar3:focus .v,svg.s3 .bar3.on .v{stroke:var(--fg);stroke-width:1.5}
-  /* Figures 2 and 3 follow the look of the Datawrapper chart in Figure 1 */
+  .mapbox{position:relative;width:100%;height:760px;border:1px solid var(--rule);overflow:hidden;background:#fff}
+  .mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  @media (max-width:560px){.mapbox{height:640px}}
+  /* Figures 3 and 4 follow the look of the Datawrapper chart in Figure 1 */
   :root{--dwred:#dd2a15;--track:#f0f0f0;--dotoff:#d9d9d9;--dwgray:#7a7a7a}
   @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--track:#26272a;--dotoff:#3d3e42;--dwgray:#9a9a9a}}
   .dwl{font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--fg)}
@@ -141,6 +144,25 @@
 
 <div class="col">
 
+  <p>Plotted citation by citation over 2018 household income by ZIP code, the gap is just as stark: Dorchester’s citations form a dense cluster across the neighborhood, while Chestnut Hill’s barely register.</p>
+
+</div>
+
+<section class="wide">
+  <figure>
+    <p class="fig-head">Figure 2 · Interactive · Map</p>
+    <div class="mapbox">
+      <iframe
+        title="Interactive Tableau map: improper trash storage in Dorchester versus Chestnut Hill, 2026, over 2018 household income by ZIP code"
+        src="https://public.tableau.com/views/ImproperTrashStorageViolationsMap1/DorchestervsChestnutHill2?:embed=y&amp;:showVizHome=no&amp;:display_count=n&amp;:showShareOptions=false&amp;:toolbar=yes&amp;:tabs=no"
+        loading="lazy" allowfullscreen></iframe>
+    </div>
+    <figcaption><b>Dorchester’s citations form a dense cluster; Chestnut Hill’s barely register.</b> Units: each dot is one citation, colored by neighborhood. Period: January–September 2026. Source: Analyze Boston, Public Works Violations; background layer is 2018 household income by ZIP code from Tableau’s demographic data; map made in Tableau Public. <span class="use"><b>How to use:</b> hover over or click a dot for details, zoom and pan with the scroll wheel or the map controls, and click a legend item to highlight it. If the map does not load, <a href="https://public.tableau.com/app/profile/laila.griffin/viz/ImproperTrashStorageViolationsMap1/DorchestervsChestnutHill2">open it on Tableau Public</a>.</span></figcaption>
+  </figure>
+</section>
+
+<div class="col">
+
   <p>Across the city, the most common reason for a citation is the same one residents see in their alleyways. Boston recorded 33,225 citations for improper trash storage this year. Of those, 30,093 were at residential properties and 3,132 at commercial ones. Dorchester’s 6,494 residential citations make up about 22% of the residential total.</p>
 
   <div class="stats" role="list">
@@ -173,7 +195,7 @@
 
 <section class="wide">
   <figure>
-    <p class="fig-head">Figure 2 · Interactive · Analysis</p>
+    <p class="fig-head">Figure 3 · Interactive · Analysis</p>
     <div class="dwl">
       <h3 class="dwl-title">Dorchester’s improper trash storage citations run 128% above the six-neighborhood mean</h3>
       <p class="dwl-sub">Percent difference from the mean of 2,843 improper residential trash storage citations, January–September 2026</p>
@@ -204,7 +226,7 @@
 
 <section class="wide">
   <figure>
-    <p class="fig-head">Figure 3 · Interactive · Survey</p>
+    <p class="fig-head">Figure 4 · Interactive · Survey</p>
     <div class="dwl">
       <h3 class="dwl-title">What 10 renters said about their buildings</h3>
       <p class="dwl-sub" id="qtext"></p>
@@ -233,7 +255,7 @@
 
   <div class="box">
     <strong>Limitations</strong>
-    <p>The data doesn’t convey how severe each violation was, so citations may not be truly comparable. Counts are not adjusted for population or housing units; Dorchester is the city’s largest neighborhood, so a higher total is partly expected. Citations also reflect where inspectors look and respond to complaints, not necessarily where trash problems are worst. The data covers January through September 2026, not a full year. Neighborhoods are based on a ZIP-code crosswalk that groups some adjacent neighborhoods (for example, Bay Village with Back Bay), so the analysis uses roughly 20 groupings rather than Boston’s 23 official neighborhoods. The six-neighborhood comparison omits the rest. The accompanying survey has only 10 respondents, for the most part clustered around similar neighborhoods, so its results cannot represent Boston renters or be compared neighborhood by neighborhood. It is also not a random sample, answers are self-reported, and the open-ended response quoted here reflects one renter’s experience. Interview quotes likewise reflect one resident’s experience.</p>
+    <p>The data doesn’t convey how severe each violation was, so citations may not be truly comparable. Counts are not adjusted for population or housing units; Dorchester is the city’s largest neighborhood, so a higher total is partly expected. Citations also reflect where inspectors look and respond to complaints, not necessarily where trash problems are worst. The data covers January through September 2026, not a full year. Neighborhoods are based on a ZIP-code crosswalk that groups some adjacent neighborhoods (for example, Bay Village with Back Bay), so the analysis uses roughly 20 groupings rather than Boston’s 23 official neighborhoods. The six-neighborhood comparison omits the rest. The map’s household income layer is from 2018 while the citations are from 2026, and thousands of points make dense areas hard to read. The accompanying survey has only 10 respondents, for the most part clustered around similar neighborhoods, so its results cannot represent Boston renters or be compared neighborhood by neighborhood. It is also not a random sample, answers are self-reported, and the open-ended response quoted here reflects one renter’s experience. Interview quotes likewise reflect one resident’s experience.</p>
   </div>
 
   <footer>
@@ -242,6 +264,7 @@
     <p>The <code>status_dttm</code> field was confirmed to be a true date value and filtered to January 1 through December 31, 2026. Because the records run through September, the final months of the year are not included.</p>
     <p>The dataset’s <code>violation_city</code> field reflects each address’s U.S. Postal Service mailing city, not Boston’s official neighborhood boundaries, so many downtown properties were recorded simply as “Boston.” To correct this, a ZIP-code-to-neighborhood crosswalk was built and merged in. Any record labeled “Boston” was reassigned by ZIP code; all other records kept their original label. Where ZIP boundaries did not allow a finer split, adjacent neighborhoods were grouped (for example “Back Bay/Beacon Hill” and “Downtown/Financial District/Chinatown”). Bay Village could not be separated from Back Bay because both share ZIP code 02116.</p>
     <p>Citations were counted by grouping on neighborhood, and on neighborhood and violation description, using Power Query’s Group By on case number. For the violation-type breakdown, results were limited to the six neighborhoods with the most citations (Dorchester, Roxbury, Brighton, South Boston, Back Bay/Beacon Hill and Mattapan) and the four most common violation types citywide. Citywide residential and commercial totals come from a separate count by violation type. The 13,054 figure for Dorchester counts all violation types; the 33,225 figure counts only residential and commercial improper trash storage.</p>
+    <p><b>Map.</b> The cleaned citation data was connected to Tableau, with latitude and longitude set as geographic fields and plotted unaggregated so each dot is one citation. Points are colored by the cleaned neighborhood field, citation counts are shown in tooltips, and a description filter isolates one violation type. The background layer is Tableau’s 2018 household income by ZIP code, shown at reduced opacity so the points stand out.</p>
     <p><b>Calculations.</b> The mean is the average of improper residential trash storage citations across the six neighborhoods (17,056 ÷ 6 = 2,843). Each neighborhood’s percent difference is (citations − mean) ÷ mean. Dorchester’s share of residential citations is 6,494 ÷ 30,093. The residential share of improper trash storage citations is 30,093 ÷ 33,225. No significance testing was done.</p>
     <p><b>Survey.</b> The survey collected 10 responses to questions on age, ZIP code, time at the current address, whether the respondent had a maintenance issue in the past year and reported it, awareness that the city publishes building code violations, ratings of building condition and landlord responsiveness, how the respondent’s neighborhood compares with the rest of Boston, and one open-ended comment. The sample is not random. ZIP codes were collected but are not charted. Percentages are the number choosing an answer divided by the number answering that question; age was answered by 9 respondents and every other question by 10. Answer labels appear as worded in the survey, including the “likely” labels on the landlord responsiveness question, and options nobody chose are not shown.</p>
     <p><b>Sources for quotes.</b> Anne McKenzie’s quotes come from the author’s reporting. Quotes from city officials come from the press release and letter linked below.</p>
@@ -252,11 +275,12 @@
       <li><a href="https://www.boston.gov/news/mayor-michelle-wu-announces-citys-preparations-move-period-welcomes-college-and-university">Mayor Wu announces the City’s preparations for the student move-in period</a>, City of Boston press release.</li>
       <li><a href="https://media.wbur.org/wp/2025/07/Republic-Services.pdf">Letter from Mayor Wu to Republic Services</a> (July 2025), hosted by WBUR.</li>
       <li><a href="https://datawrapper.dwcdn.net/2kFLw/3/">Figure 1 on Datawrapper</a>.</li>
-      <li>Survey of 10 renters, conducted by the author (Figure 3).</li>
+      <li><a href="https://public.tableau.com/app/profile/laila.griffin/viz/ImproperTrashStorageViolationsMap1/DorchestervsChestnutHill2">Figure 2 on Tableau Public</a>.</li>
+      <li>Survey of 10 renters, conducted by the author (Figure 4).</li>
     </ul>
 
     <h2>AI disclosure</h2>
-    <p>Claude, an AI assistant from Anthropic, was used to guide the step-by-step data cleaning in Power Query (filtering dates, merging the ZIP code data and creating the neighborhood and violation-type query tables). Claude also helped build this web page, wrote the code for Figures 2 and 3, turned the survey export into Figure 3 and recalculated the percent differences from the Excel pivot tables. The story, interview reporting and all figures were reviewed by the author against her spreadsheet.</p>
+    <p>Claude, an AI assistant from Anthropic, was used to guide the step-by-step data cleaning in Power Query (filtering dates, merging the ZIP code data and creating the neighborhood and violation-type query tables). Claude also helped build this web page, wrote the code for Figures 3 and 4, turned the survey export into Figure 4 and recalculated the percent differences from the Excel pivot tables. The story, interview reporting and all figures were reviewed by the author against her spreadsheet.</p>
 
     <h2>About</h2>
     <p>By Laila Griffin, JRNL 3700: Data Storytelling, Northeastern University.</p>
